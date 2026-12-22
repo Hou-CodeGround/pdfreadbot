@@ -1,0 +1,23 @@
+# 运行环境
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 语料与产物：PDF 不进仓库，用 scripts/fetch_papers.sh 拉取
+data/papers/*.pdf
+out/
+
+# 本地试验与调试文件
+playground/
+
+# macOS
+.DS_Store
+
+# 本地密钥
+.env
+
+# 打包产物（pip install -e . 会生成）
+*.egg-info/
+build/
+dist/

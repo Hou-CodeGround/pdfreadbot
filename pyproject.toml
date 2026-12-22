@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfreadbot"
+version = "0.1.0"
+description = "基于工具调用、引用校验和会话恢复的 PDF 阅读 Agent"
+requires-python = ">=3.12"
+dependencies = [
+    "PyMuPDF>=2.1",      # 2.1 起 Document.to_markdown() / ONNX 版面模型内置
+    "rich>=15",          # dump / trace 的可视化输出
+    "openai>=1.40",      # OpenAI 兼容协议；DeepSeek / OpenAI 都走它
+    "python-dotenv>=1",  # 读 .env 里的 key
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+# src 布局：代码在 src/ 下，包名仍然是 pdfreadbot（import pdfreadbot 不受目录名影响）。
+# 好处是根目录不再有一个和仓库同名的目录，`import` 也不会误吃到仓库里的同名文件夹。
+[tool.setuptools.packages.find]
+where = ["src"]
